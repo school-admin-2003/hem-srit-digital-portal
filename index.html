@@ -52,7 +52,7 @@ footer{text-align:center;color:#748196;font-size:12px;padding:28px 12px;border-t
 const units=["Unit Disiplin","Unit Bantuan & Kebajikan","Unit RMT & PSS","Unit PPDa","Unit KWAPM","Unit 3K","Unit Bimbingan & Kaunseling","Unit Elaun Murid Khas","Unit Kantin","Unit Skim Pinjaman Buku Teks"];
 const menus=[
 ["Home","⌂","home"],["Carta Organisasi","♧","carta"],["Takwim","▦","takwim"],["Surat Pekeliling & Punca Kuasa","▤","pekeliling"],["Unit-Unit HEM","▣","unit"],["Laporan Mingguan","▧","laporan"],["Enrollment Murid","♙","murid"],["Kehadiran Murid","✓","kehadiran"],["Pengurusan HEM","⚙","pengurusan"],["Jana OPR","▤","opr"],["Maklum Balas","✉","maklum"]];
-let API_URL="",ADMIN_PIN="",adminActive=false,records=[],editingId=null,editingType="announcement";
+let API_URL="https://script.google.com/macros/s/AKfycbwrDTX7Ku0kqJXtbmBdP-it2pU4Lj-oFHJovCjgLR4xMCIa9yilX4x3TiKryUgPOS5Q/exec",ADMIN_PIN="",adminActive=false,records=[],editingId=null,editingType="announcement";
 const $=id=>document.getElementById(id);
 function init(){ $("menuGrid").innerHTML=menus.filter(m=>m[2]!=="home").map(m=>`<button class="tile" onclick="openSection('${m[2]}')"><span class="ico">${m[1]}</span><b>${m[0]}</b></button>`).join("");loadPublic();}
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
