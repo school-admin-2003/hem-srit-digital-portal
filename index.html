@@ -99,7 +99,7 @@ function renderAnnouncements(){
       `).join("")
     : "Tiada aktiviti dipaparkan buat masa ini.";
 }
-const a=records.filter(r=>r.type==="announcement");$("announcements").innerHTML=a.length?a.slice(0,5).map(r=>`<div class="item"><b>${esc(r.title)}</b><p class="hint">${esc(r.body||"")}</p></div>`).join(""):'Tiada pengumuman buat masa ini.';const ev=records.filter(r=>r.type==="event");$("events").innerHTML=ev.length?ev.slice(0,4).map(r=>`<div class="item"><b>${esc(r.title)}</b><p class="hint">${esc(r.date||"")}</p></div>`).join(""):'Tiada aktiviti dipaparkan buat masa ini.'}
+
 function openAdmin(){if(adminActive){show("adminView");renderAdminTab("ringkasan");}else{$("pinModal").classList.add("show");$("pinInput").value="";$("pinError").textContent="";}}
 function closePin(){$("pinModal").classList.remove("show")}
 async function verifyPin(){const pin=$("pinInput").value;if(!API_URL){$("pinError").textContent="Sistem awan belum disambungkan. Sila lengkapkan tetapan Apps Script.";return}try{const d=await api("login",{pin});if(!d.ok)throw Error(d.error||"PIN tidak tepat.");ADMIN_PIN=pin;adminActive=true;closePin();show("adminView");renderAdminTab("ringkasan");}catch(e){$("pinError").textContent=e.message}}
@@ -192,7 +192,7 @@ async function saveRecord(){
     $("editError").textContent = e.message;
   }
 }
-const data={id:editingId,type:editingType,title:$("f_title").value.trim(),body:$("f_body").value.trim(),image:$("f_image").value.trim(),category:$("f_category")?.value||"",url:$("f_url")?.value.trim()||"",date:$("f_date")?.value||""};if(!data.title){$("editError").textContent="Sila isi tajuk.";return}try{await api("save",{item:data});closeEdit();await refreshAdmin();}catch(e){$("editError").textContent=e.message}}
+
 async function deleteRecord(id){if(!confirm("Padam rekod ini? Tindakan ini tidak boleh dibuat asal."))return;try{await api("delete",{id});await refreshAdmin()}catch(e){alert(e.message)}}
 async function refreshAdmin(){const d=await api("list");records=d.items||[];renderAdminTab("ringkasan")}
 function renderOprForm(){ $("sectionBody").innerHTML=`<div class="panel"><h3>Maklumat Laporan OPR</h3>${oprFields()}<div class="actions"><button class="btn" onclick="printOPR()">Cetak / Simpan PDF</button></div><p class="hint">Pada pilihan pencetak, pilih “Simpan sebagai PDF”.</p></div>`}
