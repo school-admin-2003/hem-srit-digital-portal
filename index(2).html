@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c50">
+<title>HEM Digital Portal | SR Islamiah Tawau</title>
+<style>
+:root{--navy:#102c50;--navy2:#173d68;--gold:#c6a45a;--ink:#1c2b3d;--muted:#66758a;--bg:#f3f6fa;--line:#e3e9f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}button,input,textarea,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}
+.top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white}.topin{max-width:1200px;margin:auto;padding:20px 24px;display:flex;align-items:center;gap:14px}.crest{width:64px;height:64px;flex:none;border-radius:16px;background:#fff;display:grid;place-items:center;overflow:hidden;border:2px solid var(--gold);box-shadow:0 4px 14px #0002}.crest img{width:100%;height:100%;object-fit:contain}.school{font-size:12px;letter-spacing:1.6px;color:#dbe7f4;font-weight:bold}.brand{font-size:25px;font-weight:800;line-height:1.2}.adminlink{margin-left:auto;border:1px solid #ffffff66;border-radius:10px;padding:9px 13px;font-size:13px}
+.wrap{max-width:1200px;margin:auto;padding:28px 24px}.hero{border-radius:24px;background:linear-gradient(90deg,rgba(7,25,48,.91),rgba(16,44,80,.58)),url("assets/gambar-sekolah.webp") center 48%/cover no-repeat;color:#fff;padding:48px 38px;min-height:330px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;box-shadow:0 12px 28px #102c5030}.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff22;border-radius:50%;right:-50px;top:-110px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff07}.eyebrow{font-size:11px;letter-spacing:2px;color:#e4d2a7;font-weight:bold}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0}.hero p{max-width:680px;color:#dce7f2;margin:0}.tag{display:inline-block;border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;margin-top:20px;font-size:12px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:30px 0 14px}.sectionhead h2{margin:0;color:var(--navy);font-size:23px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;align-items:center;gap:13px;min-height:78px;box-shadow:0 3px 10px #172b4307;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 18px #172b4310}.ico{width:40px;height:40px;flex:none;border-radius:12px;background:#edf3fa;display:grid;place-items:center;color:var(--navy);font-size:19px}.tile b{font-size:14px;color:#233b56}.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px}.panel h3{margin:0 0 12px;color:var(--navy);font-size:18px}.empty{background:#f7f9fc;padding:15px;border-radius:11px;color:var(--muted);font-size:13px}.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}.item small{color:var(--muted)}.unitgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.unit{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;font-size:14px;font-weight:800;color:var(--navy);text-align:left;display:flex;align-items:center;gap:13px;min-height:104px;box-shadow:0 4px 14px #172b4308;transition:.18s}.unit:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 20px #172b4312}.unit img{width:76px;height:76px;object-fit:contain;flex:none;border-radius:50%;background:#fff}
+footer{text-align:center;color:#748196;font-size:12px;padding:28px 12px;border-top:1px solid var(--line);margin-top:32px}
+.view{display:none}.view.active{display:block}.back{border:0;background:none;color:var(--navy);padding:0;margin-bottom:15px;font-weight:bold}.subhero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}.subhero h1{margin:0;color:var(--navy);font-size:29px}.subhero p{color:var(--muted);margin-bottom:0}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--navy);color:#fff;font-weight:bold}.btn.secondary{background:#edf2f8;color:var(--navy)}.btn.danger{background:#a52b37}.btn.gold{background:var(--gold);color:#1c2b3d}
+.field{display:grid;gap:5px;margin:10px 0}.field label{font-weight:bold;font-size:13px}.field input,.field textarea,.field select{width:100%;border:1px solid #ccd6e2;border-radius:9px;padding:10px;background:white}.field textarea{min-height:100px;resize:vertical}
+.modal{position:fixed;inset:0;background:#07182dcc;display:none;place-items:center;padding:18px;z-index:9}.modal.show{display:grid}.modalbox{background:white;border-radius:20px;padding:24px;width:min(480px,100%);max-height:90vh;overflow:auto}.modalbox h2{margin:0;color:var(--navy)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:16px}.admin-side{background:var(--navy);color:white;border-radius:16px;padding:16px;height:max-content}.admin-side button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#e5edf6;padding:10px;border-radius:8px}.admin-side button.active,.admin-side button:hover{background:#ffffff1b}.admin-main{min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f5f8fb;border-radius:12px;padding:13px}.stat b{display:block;color:var(--navy);font-size:23px}.record{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.record:first-child{border-top:0}.record p{margin:0;font-weight:bold}.hint{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.topin{padding:16px}.brand{font-size:20px}.wrap{padding:20px 15px}.hero{padding:27px 22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.admin-layout{grid-template-columns:1fr}.admin-side{display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.tile{min-height:65px}.school{font-size:10px}.brand{font-size:18px}.crest{width:48px;height:48px}.adminlink{padding:7px;font-size:12px}.unitgrid{grid-template-columns:1fr}.hero{padding:30px 22px;min-height:300px}.unit img{width:66px;height:66px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="crest"><img src="assets/logo-srit.webp" alt="Logo SR Islamiah Tawau"></div><div><div class="school">SR ISLAMIAH TAWAU · UNIT HAL EHWAL MURID</div><div class="brand">HEM Digital Portal</div></div><button class="adminlink" onclick="openAdmin()">Pentadbir</button></div></header>
+<main class="wrap">
+<section id="homeView" class="view active">
+ <div class="hero"><div class="eyebrow">SEKOLAH RENDAH ISLAMIAH TAWAU</div><h1>SELAMAT DATANG KE<br>HEM DIGITAL PORTAL SRIT</h1><p>Pusat sehenti Unit Hal Ehwal Murid untuk mendapatkan maklumat, dokumen, takwim dan sumber pengurusan HEM.</p><span class="tag">UNIT HAL EHWAL MURID · SRIT</span></div>
+ <div class="sectionhead"><div><h2>Menu Utama</h2><p>Pilih bahagian yang ingin diakses.</p></div></div>
+ <div class="grid" id="menuGrid"></div>
+ <div class="columns"><section class="panel"><h3>Pengumuman Terkini</h3><div id="announcements" class="empty">Tiada pengumuman buat masa ini.</div></section><section class="panel"><h3>Makluman</h3><p class="hint">Maklumat dan bahan yang diterbitkan oleh Unit HEM akan dipaparkan di portal ini. Sila rujuk dokumen rasmi bagi setiap urusan.</p><h3 style="margin-top:20px">Aktiviti Akan Datang</h3><div id="events" class="empty">Tiada aktiviti dipaparkan buat masa ini.</div></section></div>
+</section>
+<section id="contentView" class="view"><button class="back" onclick="showHome()">← Kembali ke Home</button><div class="subhero"><div class="eyebrow" style="color:#a18442">UNIT HAL EHWAL MURID</div><h1 id="sectionTitle"></h1><p id="sectionDesc"></p></div><div id="sectionBody" style="margin-top:18px"></div></section>
+<section id="adminView" class="view">
+ <button class="back" onclick="showHome()">← Kembali ke portal</button>
+ <div class="subhero"><div class="eyebrow" style="color:#a18442">PENGURUSAN PORTAL</div><h1>Panel Pentadbir</h1><p>Urus kandungan HEM Digital Portal tanpa menyunting kod.</p></div>
+ <div class="admin-layout" style="margin-top:17px"><aside class="admin-side">
+ <button class="active" data-tab="ringkasan" onclick="adminTab('ringkasan',this)">▦ Ringkasan</button>
+ <button data-tab="pengumuman" onclick="adminTab('pengumuman',this)">▤ Pengumuman</button>
+ <button data-tab="kandungan" onclick="adminTab('kandungan',this)">▣ Halaman & Unit</button>
+ <button data-tab="aktiviti" onclick="adminTab('aktiviti',this)">▦ Takwim & Aktiviti</button>
+ <button data-tab="dokumen" onclick="adminTab('dokumen',this)">▧ Dokumen & Gambar</button>
+ <button data-tab="opr" onclick="adminTab('opr',this)">▤ Jana OPR</button>
+ <button onclick="logoutAdmin()">↪ Log Keluar</button>
+ </aside><div class="admin-main panel" id="adminPanel"></div></div>
+</section>
+</main>
+<footer>SR Islamiah Tawau · Unit Hal Ehwal Murid</footer>
+
+<div class="modal" id="pinModal"><div class="modalbox"><h2>Akses Pentadbir</h2><p class="hint">Masukkan PIN untuk mengurus portal.</p><div class="field"><label for="pinInput">PIN Pentadbir</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password"></div><p id="pinError" class="hint" style="color:#b42332"></p><div class="actions"><button class="btn" onclick="verifyPin()">Masuk</button><button class="btn secondary" onclick="closePin()">Batal</button></div></div></div>
+<div class="modal" id="editModal"><div class="modalbox"><h2 id="editHeading">Tambah Kandungan</h2><div id="editFields"></div><div class="actions"><button class="btn" onclick="saveRecord()">Simpan</button><button class="btn secondary" onclick="closeEdit()">Batal</button></div><p id="editError" class="hint"></p></div></div>
+<script>
+const units=["Unit Disiplin","Unit Bantuan & Kebajikan","Unit RMT & PSS","Unit PPDa","Unit KWAPM","Unit 3K","Unit Bimbingan & Kaunseling","Unit Elaun Murid Khas","Unit Kantin","Unit Skim Pinjaman Buku Teks"];
+const unitImages=[
+"assets/unit-disiplin.webp","assets/unit-bantuan-kebajikan.webp","assets/unit-rmt-pss.webp","assets/unit-ppda.webp","assets/unit-kwapm.webp",
+"assets/unit-3k.webp","assets/unit-bimbingan-kaunseling.webp","assets/unit-elaun-murid-khas.webp","assets/unit-kantin.webp","assets/unit-skim-pinjaman-buku-teks.webp"];
+const menus=[
+["Home","⌂","home"],["Carta Organisasi","♧","carta"],["Takwim","▦","takwim"],["Surat Pekeliling & Punca Kuasa","▤","pekeliling"],["Unit-Unit HEM","▣","unit"],["Laporan Mingguan","▧","laporan"],["Enrollment Murid","♙","murid"],["Kehadiran Murid","✓","kehadiran"],["Pengurusan HEM","⚙","pengurusan"],["Jana OPR","▤","opr"],["Maklum Balas","✉","maklum"]];
+let API_URL="https://script.google.com/macros/s/AKfycbwrDTX7Ku0kqJXtbmBdP-it2pU4Lj-oFHJovCjgLR4xMCIa9yilX4x3TiKryUgPOS5Q/exec",ADMIN_PIN="",adminActive=false,records=[],editingId=null,editingType="announcement";
+const $=id=>document.getElementById(id);
+function init(){ $("menuGrid").innerHTML=menus.filter(m=>m[2]!=="home").map(m=>`<button class="tile" onclick="openSection('${m[2]}')"><span class="ico">${m[1]}</span><b>${m[0]}</b></button>`).join("");loadPublic();}
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function showHome(){show("homeView")}
+function openSection(key){
+ const item=menus.find(m=>m[2]===key);$("sectionTitle").textContent=item?item[0]:"Maklumat HEM";
+ $("sectionDesc").textContent=key==="kehadiran"?"Buka sistem kehadiran murid sedia ada.":"Maklumat dan bahan rujukan bahagian ini akan dikemaskini oleh pentadbir portal.";
+ if(key==="kehadiran"){$("sectionBody").innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://sekolah-10323-admin.github.io/school-attendance/">Buka Sistem Kehadiran Murid ↗</a>';show("contentView");return;}
+ if(key==="unit"){$("sectionBody").innerHTML='<div class="unitgrid">'+units.map((u,i)=>`<button class="unit" onclick="openUnit(${i})"><img src="${unitImages[i]}" alt=""><span>${u}</span></button>`).join("")+'</div>';show("contentView");return;}
+ if(key==="opr"){renderOprForm();show("contentView");return;}
+ if(key==="murid"){$("sectionBody").innerHTML='<div class="panel"><b>Maklumat murid dilindungi.</b><p class="hint">Senarai nama murid tidak dipaparkan pada portal umum. Sediakan ruang akses khas yang dilindungi sebelum memuat naik data murid.</p></div>';show("contentView");return;}
+ const data=records.filter(r=>r.type===key||r.type==="document"&&key==="pekeliling");
+ $("sectionBody").innerHTML=data.length?data.map(renderPublicRecord).join(""):'<div class="empty">Belum ada maklumat diterbitkan untuk bahagian ini.</div>';show("contentView");
+}
+function openUnit(i){$("sectionTitle").textContent=units[i];$("sectionDesc").textContent="Maklumat, perancangan dan dokumentasi "+units[i]+".";
+ const found=records.filter(r=>r.type==="unit"&&r.category===units[i]);$("sectionBody").innerHTML=found.length?found.map(renderPublicRecord).join(""):'<div class="empty">Belum ada maklumat diterbitkan untuk unit ini.</div>';show("contentView");}
+function renderPublicRecord(r){return `<article class="panel" style="margin-bottom:12px"><h3>${esc(r.title)}</h3><p>${esc(r.body||"").replace(/\n/g,"<br>")}</p>${r.url?`<a class="btn secondary" href="${escAttr(r.url)}" target="_blank" rel="noopener">Buka / Muat Turun</a>`:""}${r.image?`<img src="${escAttr(r.image)}" alt="" style="display:block;max-width:100%;max-height:320px;margin-top:12px;border-radius:10px">`:""}</article>`}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escAttr(s){return esc(s)}
+async function loadPublic(){if(!API_URL)return;try{const r=await fetch(API_URL+"?action=public");const d=await r.json();if(d.ok){records=d.items||[];renderAnnouncements();}}catch(e){console.warn("Kandungan awan belum disambungkan",e)}}
+
+function renderAnnouncements(){
+  const a = records.filter(r => r.type === "announcement");
+
+  $("announcements").innerHTML = a.length
+    ? a.slice(0,5).map(r => `
+        <div class="item">
+          <b>${esc(r.title)}</b>
+          <p class="hint">${esc(r.body || "")}</p>
+          ${r.image ? `<img src="${escAttr(r.image)}" alt="" style="display:block;max-width:100%;max-height:220px;margin-top:10px;border-radius:10px">` : ""}
+        </div>
+      `).join("")
+    : "Tiada pengumuman buat masa ini.";
+
+  const ev = records.filter(r => r.type === "event");
+
+  $("events").innerHTML = ev.length
+    ? ev.slice(0,4).map(r => `
+        <div class="item">
+          <b>${esc(r.title)}</b>
+          <p class="hint">${esc(r.date || "")}</p>
+          ${r.image ? `<img src="${escAttr(r.image)}" alt="" style="display:block;max-width:100%;max-height:220px;margin-top:10px;border-radius:10px">` : ""}
+        </div>
+      `).join("")
+    : "Tiada aktiviti dipaparkan buat masa ini.";
+}
+function openAdmin(){if(adminActive){show("adminView");renderAdminTab("ringkasan");}else{$("pinModal").classList.add("show");$("pinInput").value="";$("pinError").textContent="";}}
+function closePin(){$("pinModal").classList.remove("show")}
+async function verifyPin(){const pin=$("pinInput").value;if(!API_URL){$("pinError").textContent="Sistem awan belum disambungkan. Sila lengkapkan tetapan Apps Script.";return}try{const d=await api("login",{pin});if(!d.ok)throw Error(d.error||"PIN tidak tepat.");ADMIN_PIN=pin;adminActive=true;closePin();show("adminView");renderAdminTab("ringkasan");}catch(e){$("pinError").textContent=e.message}}
+async function api(action,data={}){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,pin:ADMIN_PIN,...data})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"Permintaan tidak berjaya.");return d}
+function logoutAdmin(){adminActive=false;ADMIN_PIN="";showHome()}
+function adminTab(tab,el){document.querySelectorAll(".admin-side button").forEach(b=>b.classList.remove("active"));if(el)el.classList.add("active");renderAdminTab(tab)}
+function renderAdminTab(tab){
+ const p=$("adminPanel");
+ if(tab==="ringkasan"){p.innerHTML=`<h2 style="margin-top:0;color:var(--navy)">Ringkasan Portal</h2><div class="stats"><div class="stat"><b>${records.length}</b><span class="hint">Jumlah kandungan</span></div><div class="stat"><b>${records.filter(x=>x.type==="announcement").length}</b><span class="hint">Pengumuman</span></div><div class="stat"><b>${records.filter(x=>x.type==="event").length}</b><span class="hint">Aktiviti</span></div></div><p class="hint" style="margin-top:18px">Pilih menu di sebelah untuk mengurus kandungan. Semua perubahan yang disimpan akan diuruskan melalui Google Drive.</p>`;return}
+ const config={pengumuman:["Pengumuman","announcement"],kandungan:["Halaman & Unit","content"],aktiviti:["Takwim & Aktiviti","event"],dokumen:["Dokumen & Gambar","document"],opr:["Jana OPR","opr"]};
+ const [title,type]=config[tab];if(tab==="opr"){p.innerHTML=`<h2 style="margin-top:0;color:var(--navy)">Jana Laporan OPR</h2>${oprFields()}<div class="actions"><button class="btn" onclick="printOPR()">Cetak / Simpan PDF</button></div><p class="hint">Pilih “Simpan sebagai PDF” pada dialog cetakan peranti.</p>`;return}
+ const list=records.filter(r=>type==="content"?(["carta","takwim","pekeliling","unit","laporan","pengurusan","maklum"].includes(r.type)):r.type===type);
+ p.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;color:var(--navy)">${title}</h2><button class="btn" onclick="newRecord('${type}')">+ Tambah</button></div><div style="margin-top:15px">${list.map(r=>`<div class="record"><div><p>${esc(r.title)}</p><span class="hint">${esc(r.category||r.date||r.type)}</span></div><div class="actions" style="margin:0"><button class="btn secondary" onclick="editRecord('${r.id}')">Kemaskini</button><button class="btn danger" onclick="deleteRecord('${r.id}')">Padam</button></div></div>`).join("")||'<p class="hint">Belum ada rekod.</p>'}</div>`;
+}
+function newRecord(type){editingId=null;editingType=type;showEditForm({type,title:"",body:"",category:"",url:"",date:"",image:""});}
+function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;editingId=id;editingType=r.type;showEditForm(r);}
+function showEditForm(r){$("editHeading").textContent=editingId?"Kemaskini Kandungan":"Tambah Kandungan";let extra="";
+ if(r.type==="unit")extra=`<div class="field"><label>Unit HEM</label><select id="f_category">${units.map(u=>`<option ${r.category===u?"selected":""}>${u}</option>`).join("")}</select></div>`;
+ if(r.type==="event")extra=`<div class="field"><label>Tarikh</label><input id="f_date" type="date" value="${escAttr(r.date||"")}"></div>`;
+ if(r.type==="document")extra=`<div class="field"><label>Kategori dokumen</label><input id="f_category" value="${escAttr(r.category||"Surat Pekeliling")}"></div><div class="field"><label>Pautan dokumen (Google Drive atau URL)</label><input id="f_url" type="url" value="${escAttr(r.url||"")}"></div>`;
+ if(r.type==="announcement")extra="";
+ if(r.type==="content")extra=`<div class="field"><label>Bahagian</label><select id="f_category"><option value="carta">Carta Organisasi</option><option value="pekeliling">Surat Pekeliling & Punca Kuasa</option><option value="laporan">Laporan Mingguan</option><option value="pengurusan">Pengurusan HEM</option><option value="maklum">Maklum Balas</option><option value="unit">Unit HEM</option></select></div>`;
+ $("editFields").innerHTML=`<div class="field"><label>Tajuk</label><input id="f_title" value="${escAttr(r.title||"")}" required></div><div class="field"><label>Keterangan / Kandungan</label><textarea id="f_body">${esc(r.body||"")}</textarea></div>${extra}<div class="field">
+  <label>Muat naik gambar (JPG, PNG atau WEBP)</label>
+  <input id="f_image_file" type="file"
+  accept="image/jpeg,image/png,image/webp,image/gif">
+</div>`;
+ if(r.type==="content"&&r.category)$("f_category").value=r.category;
+ $("editModal").classList.add("show");
+}
+function closeEdit(){$("editModal").classList.remove("show")}
+
+function readImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+
+    reader.onerror = () => reject(
+      new Error("Gagal membaca gambar.")
+    );
+
+    reader.readAsDataURL(file);
+  });
+}
+
+
+async function saveRecord(){
+  const file = $("f_image_file")?.files?.[0];
+
+  const existingRecord = editingId
+    ? records.find(x => x.id === editingId)
+    : null;
+
+  const data = {
+    id: editingId,
+    type: editingType,
+    title: $("f_title").value.trim(),
+    body: $("f_body").value.trim(),
+    image: existingRecord?.image || "",
+    category: $("f_category")?.value || "",
+    url: $("f_url")?.value.trim() || "",
+    date: $("f_date")?.value || ""
+  };
+
+  if(!data.title){
+    $("editError").textContent = "Sila isi tajuk.";
+    return;
+  }
+
+  if(file){
+    if(file.size > 8 * 1024 * 1024){
+      $("editError").textContent = "Saiz gambar mestilah tidak melebihi 8MB.";
+      return;
+    }
+
+    data.imageData = await readImageFile(file);
+    data.imageName = file.name;
+  }
+
+  try{
+    $("editError").textContent = "Sedang menyimpan...";
+
+    await api("save", {item:data});
+
+    closeEdit();
+    await refreshAdmin();
+
+  }catch(e){
+    $("editError").textContent = e.message;
+  }
+}
+
+async function deleteRecord(id){if(!confirm("Padam rekod ini? Tindakan ini tidak boleh dibuat asal."))return;try{await api("delete",{id});await refreshAdmin()}catch(e){alert(e.message)}}
+async function refreshAdmin(){const d=await api("list");records=d.items||[];renderAdminTab("ringkasan")}
+function renderOprForm(){ $("sectionBody").innerHTML=`<div class="panel"><h3>Maklumat Laporan OPR</h3>${oprFields()}<div class="actions"><button class="btn" onclick="printOPR()">Cetak / Simpan PDF</button></div><p class="hint">Pada pilihan pencetak, pilih “Simpan sebagai PDF”.</p></div>`}
+function oprFields(){return `<div class="field"><label>Nama program</label><input id="opr_name" placeholder="Nama program / aktiviti"></div><div class="field"><label>Tarikh</label><input id="opr_date" type="date"></div><div class="field"><label>Tempat</label><input id="opr_place"></div><div class="field"><label>Objektif</label><textarea id="opr_objective"></textarea></div><div class="field"><label>Pelaksanaan aktiviti</label><textarea id="opr_activity"></textarea></div><div class="field"><label>Impak / Hasil</label><textarea id="opr_impact"></textarea></div><div class="field"><label>Disediakan oleh</label><input id="opr_by"></div>`}
+function printOPR(){const vals=["opr_name","opr_date","opr_place","opr_objective","opr_activity","opr_impact","opr_by"].map(id=>$(id)?.value||"");const labels=["Nama program","Tarikh","Tempat","Objektif","Pelaksanaan aktiviti","Impak / Hasil","Disediakan oleh"];const w=window.open("","_blank");if(!w){alert("Benarkan tetingkap timbul untuk menjana PDF.");return}w.document.write(`<html lang="ms-MY"><head><title>Laporan OPR</title><style>body{font:14px Arial;padding:35px;color:#222}h1{text-align:center;color:#102c50}h3{border-bottom:1px solid #aaa;padding-bottom:5px}p{white-space:pre-wrap;min-height:25px}.label{font-weight:bold;margin-top:20px}</style></head><body><h1>LAPORAN ONE PAGE REPORT (OPR)</h1><h2 style="text-align:center">SR ISLAMIAH TAWAU</h2>${labels.map((l,i)=>`<div class="label">${l}</div><p>${esc(vals[i])}</p>`).join("")}</body></html>`);w.document.close();w.focus();w.print()}
+init();
+</script>
+</body></html>
