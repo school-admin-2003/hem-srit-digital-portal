@@ -61,7 +61,7 @@ function init(){ $("menuGrid").innerHTML=menus.filter(m=>m[2]!=="home").map(m=>`
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
 function showHome(){show("homeView")}
 
-function openSection(key){
+async function openSection(key){   await loadPublic();
  const item=menus.find(m=>m[2]===key);
  $("sectionTitle").textContent=item?item[0]:"Maklumat HEM";
 
@@ -111,7 +111,7 @@ function openUnit(i){$("sectionTitle").textContent=units[i];$("sectionDesc").tex
 function renderPublicRecord(r){return `<article class="panel" style="margin-bottom:12px"><h3>${esc(r.title)}</h3><p>${esc(r.body||"").replace(/\n/g,"<br>")}</p>${r.url?`<a class="btn secondary" href="${escAttr(r.url)}" target="_blank" rel="noopener">Buka / Muat Turun</a>`:""}${r.image?`<img src="${escAttr(r.image)}" alt="" style="display:block;max-width:100%;max-height:320px;margin-top:12px;border-radius:10px">`:""}</article>`}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escAttr(s){return esc(s)}
-async function loadPublic(){if(!API_URL)return;try{const r=await fetch(API_URL+"?action=public");const d=await r.json();if(d.ok){records=d.items||[];renderAnnouncements();}}catch(e){console.warn("Kandungan awan belum disambungkan",e)}}
+ async function loadPublic(){   if(!API_URL)return;    try{     const r=await fetch(       API_URL+"?action=public&_="+Date.now(),       {cache:"no-store"}     );      const d=await r.json();      if(d.ok){       records=d.items||[];       renderAnnouncements();     }   }catch(e){     console.warn("Kandungan awan belum disambungkan",e);   } }
 
 function renderAnnouncements(){
   const a = records.filter(r => r.type === "announcement");
