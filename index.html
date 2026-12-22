@@ -33,15 +33,19 @@ footer{text-align:center;color:#748196;font-size:12px;padding:28px 12px;border-t
 <section id="adminView" class="view">
  <button class="back" onclick="showHome()">← Kembali ke portal</button>
  <div class="subhero"><div class="eyebrow" style="color:#a18442">PENGURUSAN PORTAL</div><h1>Panel ADMIN</h1><p>Urus kandungan HEM Digital Portal tanpa menyunting kod.</p></div>
- <div class="admin-layout" style="margin-top:17px"><aside class="admin-side">
- <button class="active" data-tab="ringkasan" onclick="adminTab('ringkasan',this)">▦ Ringkasan</button>
- <button data-tab="pengumuman" onclick="adminTab('pengumuman',this)">▤ Pengumuman</button>
- <button data-tab="kandungan" onclick="adminTab('kandungan',this)">▣ Halaman & Unit</button>
- <button data-tab="aktiviti" onclick="adminTab('aktiviti',this)">▦ Takwim & Aktiviti</button>
- <button data-tab="dokumen" onclick="adminTab('dokumen',this)">▧ Dokumen & Gambar</button>
- <button data-tab="opr" onclick="adminTab('opr',this)">▤ Jana OPR</button>
- <button onclick="logoutAdmin()">↪ Log Keluar</button>
- </aside><div class="admin-main panel" id="adminPanel"></div></div>
+ <div class="admin-layout" style="margin-top:17px">
+<aside class="admin-side">
+  <button class="active" data-tab="ringkasan" onclick="adminTab('ringkasan',this)">▦ Ringkasan</button>
+  <button data-tab="pengumuman" onclick="adminTab('pengumuman',this)">▤ Pengumuman</button>
+  <button data-tab="carta" onclick="adminTab('carta',this)">♧ Carta Organisasi</button>
+  <button data-tab="takwim" onclick="adminTab('takwim',this)">▦ Takwim</button>
+  <button data-tab="pekeliling" onclick="adminTab('pekeliling',this)">▧ Surat Pekeliling & Punca Kuasa</button>
+  <button data-tab="unit" onclick="adminTab('unit',this)">▣ Unit HEM</button>
+  <button data-tab="laporan" onclick="adminTab('laporan',this)">▤ Laporan Mingguan</button>
+  <button data-tab="murid" onclick="adminTab('murid',this)">♙ Enrollment Murid</button>
+  <button data-tab="pengurusan" onclick="adminTab('pengurusan',this)">⚙ Pengurusan HEM</button>
+</aside>
+<div class="admin-main panel" id="adminPanel"></div></div>
 </section>
 </main>
 <footer>SR Islamiah Tawau · Unit Hal Ehwal Murid</footer>
@@ -93,11 +97,27 @@ async function openSection(key){   await loadPublic();
    return;
  }
 
- const data=records.filter(r =>
-   r.type===key ||
-   (r.type==="document" && key==="pekeliling") ||
-   (r.type==="content" && r.category===key)
- );
+ 
+const reportCategories=[
+  "Jadual Guru Bertugas Mingguan",
+  "OPR Guru Bertugas Mingguan",
+  "OPR RMT",
+  "OPR Aktiviti HEM"
+];
+
+const managementCategories=[
+  "Mesyuarat HEM",
+  "Mesyuarat Ahli Jawatankuasa HEM"
+];
+
+const data=records.filter(r =>
+  r.type===key ||
+  (r.type==="document" && key==="pekeliling") ||
+  (r.type==="content" && r.category===key) ||
+  (r.type==="content" && key==="laporan" && reportCategories.includes(r.category)) ||
+  (r.type==="content" && key==="pengurusan" && managementCategories.includes(r.category))
+);
+
 
  $("sectionBody").innerHTML=data.length
    ? data.map(renderPublicRecord).join("")
@@ -108,7 +128,46 @@ async function openSection(key){   await loadPublic();
 
 function openUnit(i){$("sectionTitle").textContent=units[i];$("sectionDesc").textContent="Maklumat, perancangan dan dokumentasi "+units[i]+".";
  const found=records.filter(r=>r.type==="unit"&&r.category===units[i]);$("sectionBody").innerHTML=found.length?found.map(renderPublicRecord).join(""):'<div class="empty">Belum ada maklumat diterbitkan untuk unit ini.</div>';show("contentView");}
-function renderPublicRecord(r){return `<article class="panel" style="margin-bottom:12px"><h3>${esc(r.title)}</h3><p>${esc(r.body||"").replace(/\n/g,"<br>")}</p>${r.url?`<a class="btn secondary" href="${escAttr(r.url)}" target="_blank" rel="noopener">Buka / Muat Turun</a>`:""}${r.image?`<img src="${escAttr(r.image)}" alt="" style="display:block;max-width:100%;max-height:320px;margin-top:12px;border-radius:10px">`:""}</article>`}
+
+function renderPublicRecord(r){
+  return `
+    <article class="panel" style="margin-bottom:12px">
+      <h3>${esc(r.title)}</h3>
+
+      <p>${esc(r.body||"").replace(/\n/g,"<br>")}</p>
+
+      ${r.image ? `
+        <img
+          src="${escAttr(r.image)}"
+          alt="${escAttr(r.title)}"
+          style="display:block;max-width:100%;max-height:320px;margin-top:12px;border-radius:10px">
+      ` : ""}
+
+      ${r.fileUrl ? `
+        <div style="margin-top:14px">
+          <a
+            class="btn secondary"
+            href="${escAttr(r.fileUrl)}"
+            target="_blank"
+            rel="noopener">
+            📎 ${esc(r.fileName || "Buka / Muat Turun Fail")}
+          </a>
+        </div>
+      ` : ""}
+
+      ${!r.fileUrl && r.url ? `
+        <a
+          class="btn secondary"
+          href="${escAttr(r.url)}"
+          target="_blank"
+          rel="noopener">
+          Buka / Muat Turun
+        </a>
+      ` : ""}
+    </article>
+  `;
+}
+
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function escAttr(s){return esc(s)}
  async function loadPublic(){   if(!API_URL)return;    try{     const r=await fetch(       API_URL+"?action=public&_="+Date.now(),       {cache:"no-store"}     );      const d=await r.json();      if(d.ok){       records=d.items||[];       renderAnnouncements();     }   }catch(e){     console.warn("Kandungan awan belum disambungkan",e);   } }
@@ -144,31 +203,225 @@ async function verifyPin(){const pin=$("pinInput").value;if(!API_URL){$("pinErro
 async function api(action,data={}){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,pin:ADMIN_PIN,...data})});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"Permintaan tidak berjaya.");return d}
 function logoutAdmin(){adminActive=false;ADMIN_PIN="";showHome()}
 function adminTab(tab,el){document.querySelectorAll(".admin-side button").forEach(b=>b.classList.remove("active"));if(el)el.classList.add("active");renderAdminTab(tab)}
+
 function renderAdminTab(tab){
- const p=$("adminPanel");
- if(tab==="ringkasan"){p.innerHTML=`<h2 style="margin-top:0;color:var(--navy)">Ringkasan Portal</h2><div class="stats"><div class="stat"><b>${records.length}</b><span class="hint">Jumlah kandungan</span></div><div class="stat"><b>${records.filter(x=>x.type==="announcement").length}</b><span class="hint">Pengumuman</span></div><div class="stat"><b>${records.filter(x=>x.type==="event").length}</b><span class="hint">Aktiviti</span></div></div><p class="hint" style="margin-top:18px">Pilih menu di sebelah untuk mengurus kandungan. Semua perubahan yang disimpan akan diuruskan melalui Google Drive.</p>`;return}
- const config={pengumuman:["Pengumuman","announcement"],kandungan:["Halaman & Unit","content"],aktiviti:["Takwim & Aktiviti","event"],dokumen:["Dokumen & Gambar","document"],opr:["Jana OPR","opr"]};
- const [title,type]=config[tab];if(tab==="opr"){p.innerHTML=`<h2 style="margin-top:0;color:var(--navy)">Jana Laporan OPR</h2>${oprFields()}<div class="actions"><button class="btn" onclick="printOPR()">Cetak / Simpan PDF</button></div><p class="hint">Pilih “Simpan sebagai PDF” pada dialog cetakan peranti.</p>`;return}
- const list=records.filter(r=>type==="content"?(["carta","takwim","pekeliling","unit","laporan","pengurusan","maklum"].includes(r.type)):r.type===type);
- p.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;color:var(--navy)">${title}</h2><button class="btn" onclick="newRecord('${type}')">+ Tambah</button></div><div style="margin-top:15px">${list.map(r=>`<div class="record"><div><p>${esc(r.title)}</p><span class="hint">${esc(r.category||r.date||r.type)}</span></div><div class="actions" style="margin:0"><button class="btn secondary" onclick="editRecord('${r.id}')">Kemaskini</button><button class="btn danger" onclick="deleteRecord('${r.id}')">Padam</button></div></div>`).join("")||'<p class="hint">Belum ada rekod.</p>'}</div>`;
+  const p=$("adminPanel");
+
+  if(tab==="ringkasan"){
+    p.innerHTML=`
+      <h2 style="margin-top:0;color:var(--navy)">Ringkasan Portal</h2>
+      <div class="stats">
+        <div class="stat"><b>${records.length}</b><span class="hint">Jumlah kandungan</span></div>
+        <div class="stat"><b>${records.filter(x=>x.type==="announcement").length}</b><span class="hint">Pengumuman</span></div>
+        <div class="stat"><b>${records.filter(x=>x.type==="event").length}</b><span class="hint">Aktiviti</span></div>
+      </div>
+      <p class="hint" style="margin-top:18px">Pilih menu di sebelah untuk mengurus kandungan portal.</p>`;
+    return;
+  }
+
+  if(tab==="murid"){
+    p.innerHTML=`
+      <h2 style="margin-top:0;color:var(--navy)">Enrollment Murid</h2>
+      <p class="hint">Pengurusan data enrollment murid akan disediakan secara berasingan dengan akses terhad. Maklumat murid tidak akan disimpan dalam rekod awam portal.</p>`;
+    return;
+  }
+
+  const config={
+  pengumuman:["Pengumuman","announcement"],
+  carta:["Carta Organisasi","content","carta"],
+  takwim:["Takwim","content","takwim"],
+  pekeliling:["Surat Pekeliling & Punca Kuasa","content","pekeliling"],
+  unit:["Unit HEM","unit"],
+  laporan:["Laporan Mingguan","content","laporan"],
+  pengurusan:["Pengurusan HEM","content","pengurusan"]
+};
+
+  const [title,type,category]=config[tab]||["","", ""];
+
+  
+const reportCategories=[
+  "Jadual Guru Bertugas Mingguan",
+  "OPR Guru Bertugas Mingguan",
+  "OPR RMT",
+  "OPR Aktiviti HEM"
+];
+
+const managementCategories=[
+  "Mesyuarat HEM",
+  "Mesyuarat Ahli Jawatankuasa HEM"
+];
+
+const list=records.filter(r=>{
+  if(tab==="unit") return r.type==="unit";
+
+  if(tab==="laporan"){
+    return r.type==="content" &&
+      (r.category==="laporan" || reportCategories.includes(r.category));
+  }
+
+  if(tab==="pengurusan"){
+    return r.type==="content" &&
+      (r.category==="pengurusan" || managementCategories.includes(r.category));
+  }
+
+  if(category) return r.type==="content" && r.category===category;
+
+  return r.type===type;
+});
+
+
+  p.innerHTML=`
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">
+      <h2 style="margin:0;color:var(--navy)">${title}</h2>
+      <button class="btn" onclick="newRecord('${type}','${category||""}')">+ Tambah</button>
+    </div>
+    <div style="margin-top:15px">
+      ${list.map(r=>`
+        <div class="record">
+          <div>
+            <p>${esc(r.title)}</p>
+            <span class="hint">${esc(r.category||r.date||r.type)}</span>
+          </div>
+          <div class="actions" style="margin:0">
+            <button class="btn secondary" onclick="editRecord('${r.id}')">Kemaskini</button>
+            <button class="btn danger" onclick="deleteRecord('${r.id}')">Padam</button>
+          </div>
+        </div>
+      `).join("")||'<p class="hint">Belum ada rekod.</p>'}
+    </div>`;
 }
-function newRecord(type){editingId=null;editingType=type;showEditForm({type,title:"",body:"",category:"",url:"",date:"",image:""});}
+
+
+
+
+function newRecord(type, category){
+  editingId = null;
+  editingType = type;
+
+  showEditForm({
+    type: type,
+    title: "",
+    body: "",
+    category: category || "",
+    url: "",
+    date: "",
+    image: ""
+  });
+}
+
+
 function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;editingId=id;editingType=r.type;showEditForm(r);}
-function showEditForm(r){$("editHeading").textContent=editingId?"Kemaskini Kandungan":"Tambah Kandungan";let extra="";
- if(r.type==="unit")extra=`<div class="field"><label>Unit HEM</label><select id="f_category">${units.map(u=>`<option ${r.category===u?"selected":""}>${u}</option>`).join("")}</select></div>`;
- if(r.type==="event")extra=`<div class="field"><label>Tarikh</label><input id="f_date" type="date" value="${escAttr(r.date||"")}"></div>`;
- if(r.type==="document")extra=`<div class="field"><label>Kategori dokumen</label><input id="f_category" value="${escAttr(r.category||"Surat Pekeliling")}"></div><div class="field"><label>Pautan dokumen (Google Drive atau URL)</label><input id="f_url" type="url" value="${escAttr(r.url||"")}"></div>`;
- if(r.type==="announcement")extra="";
- if(r.type==="content")extra=`<div class="field"><label>Bahagian</label><select id="f_category"><option value="carta">Carta Organisasi</option><option value="pekeliling">Surat Pekeliling & Punca Kuasa</option><option value="laporan">Laporan Mingguan</option><option value="pengurusan">Pengurusan HEM</option><option value="maklum">Maklum Balas</option><option value="unit">Unit HEM</option></select></div>`;
- $("editFields").innerHTML=`<div class="field"><label>Tajuk</label><input id="f_title" value="${escAttr(r.title||"")}" required></div><div class="field"><label>Keterangan / Kandungan</label><textarea id="f_body">${esc(r.body||"")}</textarea></div>${extra}<div class="field">
-  <label>Muat naik gambar (JPG, PNG atau WEBP)</label>
-  <input id="f_image_file" type="file"
-  accept="image/jpeg,image/png,image/webp,image/gif">
-</div>`;
- if(r.type==="content"&&r.category)$("f_category").value=r.category;
- $("editModal").classList.add("show");
+
+function showEditForm(r){
+  $("editHeading").textContent =
+    editingId ? "Kemaskini Kandungan" : "Tambah Kandungan";
+
+  let extra = "";
+
+  if(r.type === "unit"){
+    extra = `
+      <div class="field">
+        <label>Unit HEM</label>
+        <select id="f_category">
+          ${units.map(u =>
+            `<option value="${escAttr(u)}" ${r.category===u?"selected":""}>${esc(u)}</option>`
+          ).join("")}
+        </select>
+      </div>`;
+  }
+
+  if(r.type === "event"){
+    extra = `
+      <div class="field">
+        <label>Tarikh</label>
+        <input id="f_date" type="date"
+          value="${escAttr(r.date||"")}">
+      </div>`;
+  }
+
+  if(r.type === "document"){
+    extra = `
+      <div class="field">
+        <label>Kategori dokumen</label>
+        <input id="f_category"
+          value="${escAttr(r.category||"Surat Pekeliling")}">
+      </div>
+      <div class="field">
+        <label>Pautan dokumen (Google Drive atau URL)</label>
+        <input id="f_url" type="url"
+          value="${escAttr(r.url||"")}">
+      </div>`;
+  }
+
+  if(r.type === "content"){
+    const reportCategories = [
+      "Jadual Guru Bertugas Mingguan",
+      "OPR Guru Bertugas Mingguan",
+      "OPR RMT",
+      "OPR Aktiviti HEM"
+    ];
+
+    const managementCategories = [
+      "Mesyuarat HEM",
+      "Mesyuarat Ahli Jawatankuasa HEM"
+    ];
+
+    let options = "";
+
+    if(r.category === "carta"){
+      options = '<option value="carta">Carta Organisasi</option>';
+    } else if(r.category === "takwim"){
+      options = '<option value="takwim">Takwim</option>';
+    } else if(r.category === "pekeliling"){
+      options = '<option value="pekeliling">Surat Pekeliling & Punca Kuasa</option>';
+    } else if(r.category === "laporan" || reportCategories.includes(r.category)){
+      options = reportCategories.map(c =>
+        `<option value="${escAttr(c)}" ${r.category===c?"selected":""}>${esc(c)}</option>`
+      ).join("");
+    } else if(r.category === "pengurusan" || managementCategories.includes(r.category)){
+      options = managementCategories.map(c =>
+        `<option value="${escAttr(c)}" ${r.category===c?"selected":""}>${esc(c)}</option>`
+      ).join("");
+    }
+
+    extra = `
+      <div class="field">
+        <label>Bahagian</label>
+        <select id="f_category">${options}</select>
+      </div>`;
+  }
+
+  $("editFields").innerHTML = `
+    <div class="field">
+      <label>Tajuk</label>
+      <input id="f_title" type="text"
+        value="${escAttr(r.title||"")}"
+        placeholder="Masukkan tajuk kandungan">
+    </div>
+
+    <div class="field">
+      <label>Penerangan</label>
+      <textarea id="f_body" rows="5"
+        placeholder="Masukkan penerangan">${esc(r.body||"")}</textarea>
+    </div>
+
+    ${extra}
+
+    <div class="field">
+      <label>Muat naik fail (JPEG, PNG, PDF, Word atau PowerPoint)</label>
+      <input
+        id="f_image_file"
+        type="file"
+        accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.ppt,.pptx">
+      <small class="hint">Maksimum 8 MB bagi setiap fail.</small>
+    </div>
+  `;
+
+  $("editModal").classList.add("show");
 }
+
 function closeEdit(){$("editModal").classList.remove("show")}
+
 
 function readImageFile(file) {
   return new Promise((resolve, reject) => {
@@ -177,12 +430,14 @@ function readImageFile(file) {
     reader.onload = () => resolve(reader.result);
 
     reader.onerror = () => reject(
-      new Error("Gagal membaca gambar.")
+      new Error("Gagal membaca fail.")
     );
 
     reader.readAsDataURL(file);
   });
 }
+
+
 
 
 async function saveRecord(){
@@ -209,13 +464,36 @@ async function saveRecord(){
   }
 
   if(file){
-    if(file.size > 8 * 1024 * 1024){
-      $("editError").textContent = "Saiz gambar mestilah tidak melebihi 8MB.";
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.ms-powerpoint",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    ];
+
+    if(!allowedTypes.includes(file.type)){
+      $("editError").textContent =
+        "Format tidak dibenarkan. Sila gunakan JPEG, PNG, PDF, Word atau PowerPoint.";
       return;
     }
 
-    data.imageData = await readImageFile(file);
-    data.imageName = file.name;
+    if(file.size > 8 * 1024 * 1024){
+      $("editError").textContent =
+        "Saiz fail mestilah tidak melebihi 8MB.";
+      return;
+    }
+
+    try {
+      data.imageData = await readImageFile(file);
+      data.imageName = file.name;
+      data.imageMimeType = file.type;
+    } catch(e) {
+      $("editError").textContent = e.message;
+      return;
+    }
   }
 
   try{
@@ -231,8 +509,19 @@ async function saveRecord(){
   }
 }
 
+
 async function deleteRecord(id){if(!confirm("Padam rekod ini? Tindakan ini tidak boleh dibuat asal."))return;try{await api("delete",{id});await refreshAdmin()}catch(e){alert(e.message)}}
-async function refreshAdmin(){const d=await api("list");records=d.items||[];renderAdminTab("ringkasan")}
+
+async function refreshAdmin(){
+  const activeTab=document.querySelector(".admin-side button.active");
+  const tab=activeTab?.dataset.tab||"ringkasan";
+
+  const d=await api("list");
+  records=d.items||[];
+
+  renderAdminTab(tab);
+}
+
 function renderOprForm(){ $("sectionBody").innerHTML=`<div class="panel"><h3>Maklumat Laporan OPR</h3>${oprFields()}<div class="actions"><button class="btn" onclick="printOPR()">Cetak / Simpan PDF</button></div><p class="hint">Pada pilihan pencetak, pilih “Simpan sebagai PDF”.</p></div>`}
 function oprFields(){return `<div class="field"><label>Nama program</label><input id="opr_name" placeholder="Nama program / aktiviti"></div><div class="field"><label>Tarikh</label><input id="opr_date" type="date"></div><div class="field"><label>Tempat</label><input id="opr_place"></div><div class="field"><label>Objektif</label><textarea id="opr_objective"></textarea></div><div class="field"><label>Pelaksanaan aktiviti</label><textarea id="opr_activity"></textarea></div><div class="field"><label>Impak / Hasil</label><textarea id="opr_impact"></textarea></div><div class="field"><label>Disediakan oleh</label><input id="opr_by"></div>`}
 function printOPR(){const vals=["opr_name","opr_date","opr_place","opr_objective","opr_activity","opr_impact","opr_by"].map(id=>$(id)?.value||"");const labels=["Nama program","Tarikh","Tempat","Objektif","Pelaksanaan aktiviti","Impak / Hasil","Disediakan oleh"];const w=window.open("","_blank");if(!w){alert("Benarkan tetingkap timbul untuk menjana PDF.");return}w.document.write(`<html lang="ms-MY"><head><title>Laporan OPR</title><style>body{font:14px Arial;padding:35px;color:#222}h1{text-align:center;color:#102c50}h3{border-bottom:1px solid #aaa;padding-bottom:5px}p{white-space:pre-wrap;min-height:25px}.label{font-weight:bold;margin-top:20px}</style></head><body><h1>LAPORAN ONE PAGE REPORT (OPR)</h1><h2 style="text-align:center">SR ISLAMIAH TAWAU</h2>${labels.map((l,i)=>`<div class="label">${l}</div><p>${esc(vals[i])}</p>`).join("")}</body></html>`);w.document.close();w.focus();w.print()}
