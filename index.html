@@ -60,16 +60,52 @@ const $=id=>document.getElementById(id);
 function init(){ $("menuGrid").innerHTML=menus.filter(m=>m[2]!=="home").map(m=>`<button class="tile" onclick="openSection('${m[2]}')"><span class="ico">${m[1]}</span><b>${m[0]}</b></button>`).join("");loadPublic();}
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
 function showHome(){show("homeView")}
+
 function openSection(key){
- const item=menus.find(m=>m[2]===key);$("sectionTitle").textContent=item?item[0]:"Maklumat HEM";
- $("sectionDesc").textContent=key==="kehadiran"?"Buka sistem kehadiran murid sedia ada.":"Maklumat dan bahan rujukan bahagian ini akan dikemaskini oleh pentadbir portal.";
- if(key==="kehadiran"){$("sectionBody").innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://sekolah-10323-admin.github.io/school-attendance/">Buka Sistem Kehadiran Murid ↗</a>';show("contentView");return;}
- if(key==="unit"){$("sectionBody").innerHTML='<div class="unitgrid">'+units.map((u,i)=>`<button class="unit" onclick="openUnit(${i})"><img src="${unitImages[i]}" alt=""><span>${u}</span></button>`).join("")+'</div>';show("contentView");return;}
- if(key==="opr"){renderOprForm();show("contentView");return;}
- if(key==="murid"){$("sectionBody").innerHTML='<div class="panel"><b>Maklumat murid dilindungi.</b><p class="hint">Senarai nama murid tidak dipaparkan pada portal umum. Sediakan ruang akses khas yang dilindungi sebelum memuat naik data murid.</p></div>';show("contentView");return;}
- const data=records.filter(r=>r.type===key||r.type==="document"&&key==="pekeliling");
- $("sectionBody").innerHTML=data.length?data.map(renderPublicRecord).join(""):'<div class="empty">Belum ada maklumat diterbitkan untuk bahagian ini.</div>';show("contentView");
+ const item=menus.find(m=>m[2]===key);
+ $("sectionTitle").textContent=item?item[0]:"Maklumat HEM";
+
+ $("sectionDesc").textContent=key==="kehadiran"
+ ? "Buka sistem kehadiran murid sedia ada."
+ : "Maklumat dan bahan rujukan bahagian ini akan dikemaskini oleh pentadbir portal.";
+
+ if(key==="kehadiran"){
+   $("sectionBody").innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://sekolah-10323-admin.github.io/school-attendance/">Buka Sistem Kehadiran Murid ↗</a>';
+   show("contentView");
+   return;
+ }
+
+ if(key==="unit"){
+   $("sectionBody").innerHTML='<div class="unitgrid">'+units.map((u,i)=>`<button class="unit" onclick="openUnit(${i})"><img src="${unitImages[i]}" alt=""><span>${u}</span></button>`).join("")+'</div>';
+   show("contentView");
+   return;
+ }
+
+ if(key==="opr"){
+   renderOprForm();
+   show("contentView");
+   return;
+ }
+
+ if(key==="murid"){
+   $("sectionBody").innerHTML='<div class="panel"><b>Maklumat murid dilindungi.</b><p class="hint">Senarai nama murid tidak dipaparkan pada portal umum. Sediakan ruang akses khas yang dilindungi sebelum memuat naik data murid.</p></div>';
+   show("contentView");
+   return;
+ }
+
+ const data=records.filter(r =>
+   r.type===key ||
+   (r.type==="document" && key==="pekeliling") ||
+   (r.type==="content" && r.category===key)
+ );
+
+ $("sectionBody").innerHTML=data.length
+   ? data.map(renderPublicRecord).join("")
+   : '<div class="empty">Belum ada maklumat diterbitkan untuk bahagian ini.</div>';
+
+ show("contentView");
 }
+
 function openUnit(i){$("sectionTitle").textContent=units[i];$("sectionDesc").textContent="Maklumat, perancangan dan dokumentasi "+units[i]+".";
  const found=records.filter(r=>r.type==="unit"&&r.category===units[i]);$("sectionBody").innerHTML=found.length?found.map(renderPublicRecord).join(""):'<div class="empty">Belum ada maklumat diterbitkan untuk unit ini.</div>';show("contentView");}
 function renderPublicRecord(r){return `<article class="panel" style="margin-bottom:12px"><h3>${esc(r.title)}</h3><p>${esc(r.body||"").replace(/\n/g,"<br>")}</p>${r.url?`<a class="btn secondary" href="${escAttr(r.url)}" target="_blank" rel="noopener">Buka / Muat Turun</a>`:""}${r.image?`<img src="${escAttr(r.image)}" alt="" style="display:block;max-width:100%;max-height:320px;margin-top:12px;border-radius:10px">`:""}</article>`}
