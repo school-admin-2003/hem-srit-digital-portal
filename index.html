@@ -21,7 +21,7 @@ footer{text-align:center;color:#748196;font-size:12px;padding:28px 12px;border-t
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><div class="crest"><img src="assets/logo-srit.webp" alt="Logo SR Islamiah Tawau"></div><div><div class="school">SR ISLAMIAH TAWAU · UNIT HAL EHWAL MURID</div><div class="brand">HEM Digital Portal</div></div><button class="adminlink" onclick="openAdmin()">Pentadbir</button></div></header>
+<header class="top"><div class="topin"><div class="crest"><img src="assets/logo-srit.webp" alt="Logo SR Islamiah Tawau"></div><div><div class="school">SR ISLAMIAH TAWAU · UNIT HAL EHWAL MURID</div><div class="brand">HEM Digital Portal</div></div><button class="adminlink" onclick="openAdmin()">ADMIN</button></div></header>
 <main class="wrap">
 <section id="homeView" class="view active">
  <div class="hero"><div class="eyebrow">SEKOLAH RENDAH ISLAMIAH TAWAU</div><h1>SELAMAT DATANG KE<br>HEM DIGITAL PORTAL SRIT</h1><p>Pusat sehenti Unit Hal Ehwal Murid untuk mendapatkan maklumat, dokumen, takwim dan sumber pengurusan HEM.</p><span class="tag">UNIT HAL EHWAL MURID · SRIT</span></div>
@@ -32,7 +32,7 @@ footer{text-align:center;color:#748196;font-size:12px;padding:28px 12px;border-t
 <section id="contentView" class="view"><button class="back" onclick="showHome()">← Kembali ke Home</button><div class="subhero"><div class="eyebrow" style="color:#a18442">UNIT HAL EHWAL MURID</div><h1 id="sectionTitle"></h1><p id="sectionDesc"></p></div><div id="sectionBody" style="margin-top:18px"></div></section>
 <section id="adminView" class="view">
  <button class="back" onclick="showHome()">← Kembali ke portal</button>
- <div class="subhero"><div class="eyebrow" style="color:#a18442">PENGURUSAN PORTAL</div><h1>Panel Pentadbir</h1><p>Urus kandungan HEM Digital Portal tanpa menyunting kod.</p></div>
+ <div class="subhero"><div class="eyebrow" style="color:#a18442">PENGURUSAN PORTAL</div><h1>Panel ADMIN</h1><p>Urus kandungan HEM Digital Portal tanpa menyunting kod.</p></div>
  <div class="admin-layout" style="margin-top:17px"><aside class="admin-side">
  <button class="active" data-tab="ringkasan" onclick="adminTab('ringkasan',this)">▦ Ringkasan</button>
  <button data-tab="pengumuman" onclick="adminTab('pengumuman',this)">▤ Pengumuman</button>
@@ -46,7 +46,7 @@ footer{text-align:center;color:#748196;font-size:12px;padding:28px 12px;border-t
 </main>
 <footer>SR Islamiah Tawau · Unit Hal Ehwal Murid</footer>
 
-<div class="modal" id="pinModal"><div class="modalbox"><h2>Akses Pentadbir</h2><p class="hint">Masukkan PIN untuk mengurus portal.</p><div class="field"><label for="pinInput">PIN Pentadbir</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password"></div><p id="pinError" class="hint" style="color:#b42332"></p><div class="actions"><button class="btn" onclick="verifyPin()">Masuk</button><button class="btn secondary" onclick="closePin()">Batal</button></div></div></div>
+<div class="modal" id="pinModal"><div class="modalbox"><h2>Akses ADMIN</h2><p class="hint">Masukkan PIN untuk mengurus portal.</p><div class="field"><label for="pinInput">PIN ADMIN</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password"></div><p id="pinError" class="hint" style="color:#b42332"></p><div class="actions"><button class="btn" onclick="verifyPin()">Masuk</button><button class="btn secondary" onclick="closePin()">Batal</button></div></div></div>
 <div class="modal" id="editModal"><div class="modalbox"><h2 id="editHeading">Tambah Kandungan</h2><div id="editFields"></div><div class="actions"><button class="btn" onclick="saveRecord()">Simpan</button><button class="btn secondary" onclick="closeEdit()">Batal</button></div><p id="editError" class="hint"></p></div></div>
 <script>
 const units=["Unit Disiplin","Unit Bantuan & Kebajikan","Unit RMT & PSS","Unit PPDa","Unit KWAPM","Unit 3K","Unit Bimbingan & Kaunseling","Unit Elaun Murid Khas","Unit Kantin","Unit Skim Pinjaman Buku Teks"];
@@ -67,7 +67,7 @@ function openSection(key){
 
  $("sectionDesc").textContent=key==="kehadiran"
  ? "Buka sistem kehadiran murid sedia ada."
- : "Maklumat dan bahan rujukan bahagian ini akan dikemaskini oleh pentadbir portal.";
+ : "Maklumat dan bahan rujukan bahagian ini akan dikemaskini oleh ADMIN portal.";
 
  if(key==="kehadiran"){
    $("sectionBody").innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://sekolah-10323-admin.github.io/school-attendance/">Buka Sistem Kehadiran Murid ↗</a>';
